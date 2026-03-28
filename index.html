@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat untuk Salwa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef7f2;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 560px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            padding: 40px 36px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0e4dc;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .date {
+            font-size: 0.75rem;
+            color: #b8a99a;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #6b4c4c;
+            letter-spacing: -0.3px;
+        }
+
+        /* Surat */
+        .letter {
+            margin: 32px 0;
+            line-height: 1.75;
+            color: #4a3b3b;
+            font-size: 0.95rem;
+        }
+
+        .letter p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 32px;
+            text-align: right;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #8b6b6b;
+            border-top: 1px solid #f0e4dc;
+            padding-top: 24px;
+        }
+
+        /* Pertanyaan */
+        .question {
+            text-align: center;
+            margin: 32px 0 24px;
+            font-weight: 500;
+            color: #6b4c4c;
+            font-size: 1rem;
+        }
+
+        /* Pilihan */
+        .options {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            background: transparent;
+            border: 1px solid #e0cfc4;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #6b4c4c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .option-btn:hover {
+            background: #fef5ef;
+            border-color: #c8b2a2;
+        }
+
+        /* Pesan setelah jawaban */
+        .response-message {
+            margin-top: 32px;
+            padding: 20px;
+            background: #fefaf7;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6b4c4c;
+            border: 1px solid #f0e4dc;
+            display: none;
+        }
+
+        .response-message.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wa-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #b8a99a;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        .wa-link i {
+            margin-right: 6px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #cbbeb2;
+            border-top: 1px solid #f0e4dc;
+            padding-top: 24px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 28px 24px;
+            }
+            .option-btn {
+                padding: 10px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="date">Untuk Salwa</div>
+            <h1>Sebuah Surat Kecil</h1>
+        </div>
+
+        <div class="letter">
+            <p>Salwa,</p>
+            <p>Aku ingat dulu kita bisa berbagi cerita, tertawa bersama, dan saling menguatkan. Ada sesuatu yang terasa utuh saat itu. Mungkin kamu juga merasakannya.</p>
+            <p>Seiring waktu, mungkin ada jarak yang tumbuh di antara kita. Tapi satu hal yang tak pernah berubah: aku masih percaya bahwa kita bisa menjadi tempat pulang satu sama lain.</p>
+            <p>Aku tahu hubungan itu butuh usaha. Tapi aku yakin, kalau kita berdua mau berjalan bersama, kita bisa melewati semuanya.</p>
+            <div class="signature">Dari seseorang yang masih percaya pada kita</div>
+        </div>
+
+        <div class="question">
+            Maukah kita berjuang bersama lagi?
+        </div>
+
+        <div class="options">
+            <button class="option-btn" onclick="sendAnswer('iya')">Iya, aku mau</button>
+            <button class="option-btn" onclick="sendAnswer('ragu')">Aku masih ragu</button>
+            <button class="option-btn" onclick="sendAnswer('bicara')">Maaf Ngga bisa untuk saat ini</button>
+        </div>
+
+        <div id="responseMessage" class="response-message"></div>
+
+        <footer>
+            Surat ini untukmu, tanpa drama
+        </footer>
+    </div>
+
+    <script>
+        const WA_NUMBER = '6285855557724';
+        let hasResponded = false;
+
+        function sendAnswer(answer) {
+            if (hasResponded) return;
+            hasResponded = true;
+
+            let message = '';
+            let responseText = '';
+
+            if (answer === 'iya') {
+                message = `Halo Salwa, aku baca suratnya. Aku mau berjuang bareng lagi 💫`;
+                responseText = `Terima kasih 💫 Aku akan tunggu kabarmu.`;
+            } else if (answer === 'ragu') {
+                message = `Halo Salwa, aku baca suratnya. Aku masih ragu, tapi aku ingin bicara.`;
+                responseText = `Tidak apa-apa. Kalau kamu mau bicara, aku siap dengar.`;
+            } else {
+                message = `maaf untuk saat ini ngga bisa`;
+                responseText = `Baiklah kalo begitu,Aku bakal tetap di sini.`;
+            }
+
+            // Tampilkan pesan balasan di web
+            const responseDiv = document.getElementById('responseMessage');
+            responseDiv.innerHTML = `
+                <p>${responseText}</p>
+                <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}" class="wa-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Kirim jawaban via WhatsApp
+                </a>
+            `;
+            responseDiv.classList.add('show');
+
+            // Nonaktifkan tombol
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.style.opacity = '0.5';
+                btn.style.cursor = 'default';
+                btn.disabled = true;
+            });
+        }
+    </script>
+</body>
+</html>
